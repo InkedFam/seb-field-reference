@@ -5,6 +5,10 @@
 - Added medical-care choices to Bite reports and matched the Quick Link button text to its surrounding links.
 - Removed the Outfits editor and stored data; clothing-kit imports and exports now contain Customs and Uniforms only.
 
+## 1.9 - TAF Addition
+
+- Added a Target Assessment File paperwork generator with fields for assessment details, locations, security features, incidents, and review/distribution.
+
 ## 1.8 - Clothing Kit Exchange - 2026-10-24
 
 - Added a separate Outfits collection to the Personal Kit with browser storage, search, and reordering.

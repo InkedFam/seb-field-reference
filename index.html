@@ -747,6 +747,7 @@
         <button class="format-tab" type="button" id="ground-rescue-tab" role="tab" aria-selected="false" aria-controls="ground-rescue-form">Ground Rescue Log</button>
         <button class="format-tab" type="button" id="air-rescue-tab" role="tab" aria-selected="false" aria-controls="air-rescue-form">Air Rescue 5 Log</button>
         <button class="format-tab" type="button" id="k9-tab" role="tab" aria-selected="false" aria-controls="k9-form">K9 Deployment Log</button>
+        <button class="format-tab" type="button" id="taf-tab" role="tab" aria-selected="false" aria-controls="taf-form">Target Assessment File</button>
       </div>
       <div class="format-layout">
         <div class="format-panel" id="incident-form" role="tabpanel" aria-labelledby="incident-tab">
@@ -852,6 +853,55 @@
             <div class="form-field"><label for="k9-badge">Badge Number</label><input id="k9-badge" placeholder="#Badge Number"></div>
           </div>
           <div class="form-actions"><button class="button" id="generate-k9" type="button">Generate K9 BBCode</button></div>
+        </div>
+
+        <div class="format-panel hidden" id="taf-form" role="tabpanel" aria-labelledby="taf-tab">
+          <h3>Target Assessment File</h3>
+          <div class="form-grid">
+            <div class="form-field"><label for="taf-number">TAF Number</label><input id="taf-number" placeholder="TAF#26-002"></div>
+            <div class="form-field"><label for="taf-classification">Classification / Sensitivity</label><input id="taf-classification" placeholder="Classified / Sensitive / Restricted"></div>
+            <div class="form-field"><label for="taf-date">Date of Assessment</label><input id="taf-date" placeholder="DD/MMM/YYYY"></div>
+            <div class="form-field"><label for="taf-location">Location Name</label><input id="taf-location" placeholder="Location Name"></div>
+            <div class="form-field"><label for="taf-address">Address</label><input id="taf-address" placeholder="Location Address"></div>
+            <div class="form-field"><label for="taf-establishment">Establishment Type</label><input id="taf-establishment" placeholder="Bank, store, office, residence..."></div>
+            <div class="form-field"><label for="taf-threat">Threat Category</label><select id="taf-threat"><option value="LOW">LOW</option><option value="MED">MED</option><option value="HIGH">HIGH</option></select></div>
+            <div class="form-field"><label for="taf-lead">Lead Assessor</label><input id="taf-lead" placeholder="Deputy Firstname Lastname"></div>
+            <div class="form-field full"><span class="member-label">Assessment Team</span><div class="member-list" id="taf-team"></div><button class="button secondary small" type="button" data-add-member="taf-team">＋ Add Assessor</button></div>
+            <div class="form-field"><label for="taf-poc-name">Point of Contact - Full Name</label><input id="taf-poc-name" placeholder="Firstname Lastname"></div>
+            <div class="form-field"><label for="taf-poc-position">Position / Title</label><input id="taf-poc-position" placeholder="Manager, owner..."></div>
+            <div class="form-field"><label for="taf-poc-phone">Phone Number</label><input id="taf-poc-phone" placeholder="Phone Number"></div>
+            <div class="form-field"><label for="taf-poc-alternate">Alternate Contact</label><input id="taf-poc-alternate" placeholder="Alternate Contact"></div>
+            <div class="form-field full"><label for="taf-poc-method">Preferred Method of Contact</label><input id="taf-poc-method" placeholder="Phone, in-person, radio..."></div>
+            <div class="form-field full"><label for="taf-location-photo">Location Photo</label><input id="taf-location-photo" placeholder="Image link"></div>
+            <div class="form-field full"><label for="taf-exterior">Exterior Photographs</label><textarea id="taf-exterior" placeholder="One image link or BBCode per line."></textarea></div>
+            <div class="form-field full"><label for="taf-interior">Interior Photographs</label><textarea id="taf-interior" placeholder="One image link or BBCode per line."></textarea></div>
+            <div class="form-field full"><label for="taf-floor-plan">Floor Plan / Building Layout</label><textarea id="taf-floor-plan" placeholder="Image links or layout details."></textarea></div>
+            <div class="form-field full"><label for="taf-entry">Entrances, Exits &amp; Security Features</label><textarea id="taf-entry" placeholder="Entrances, exits, entry points..."></textarea></div>
+            <div class="form-field"><label for="taf-security-personnel">On-Site Security Personnel</label><textarea id="taf-security-personnel" placeholder="Names, posts, shifts..."></textarea></div>
+            <div class="form-field"><label for="taf-cctv">Surveillance Systems</label><textarea id="taf-cctv" placeholder="CCTV, monitoring, coverage..."></textarea></div>
+            <div class="form-field"><label for="taf-alarms">Alarm &amp; Panic Systems</label><textarea id="taf-alarms" placeholder="Alarm and panic systems..."></textarea></div>
+            <div class="form-field"><label for="taf-vaults">Vaults, Safes &amp; Restricted Areas</label><textarea id="taf-vaults" placeholder="Vaults, safes, restricted areas..."></textarea></div>
+            <div class="form-field"><label for="taf-hours">Regular Operating Hours</label><textarea id="taf-hours" placeholder="Monday: ...&#10;Tuesday: ...&#10;Wednesday: ...&#10;..."></textarea></div>
+            <div class="form-field"><label for="taf-employees">Employee Presence</label><textarea id="taf-employees" placeholder="Average staff on-site..."></textarea></div>
+            <div class="form-field"><label for="taf-district">Neighborhood / District</label><input id="taf-district" placeholder="District"></div>
+            <div class="form-field"><label for="taf-area-type">Area Character</label><input id="taf-area-type" placeholder="Commercial, residential, mixed"></div>
+            <div class="form-field"><label for="taf-landmarks">Nearby Landmarks</label><input id="taf-landmarks" placeholder="Landmarks"></div>
+            <div class="form-field"><label for="taf-transit">Public Transit Access</label><select id="taf-transit"><option value="Yes">Yes</option><option value="No">No</option></select></div>
+            <div class="form-field"><label for="taf-parking">Parking Availability</label><select id="taf-parking"><option value="Yes">Yes</option><option value="No">No</option></select></div>
+            <div class="form-field full"><label for="taf-nearby">Nearby Businesses / Points of Interest</label><textarea id="taf-nearby" placeholder="Notable nearby locations..."></textarea></div>
+            <div class="form-field full"><label for="taf-environment">Area Foot Traffic &amp; Environment Notes</label><textarea id="taf-environment" placeholder="Additional environment notes."></textarea></div>
+            <div class="form-field"><label for="taf-approach">Approach &amp; Staging Areas</label><textarea id="taf-approach" placeholder="Approach routes and staging areas..."></textarea></div>
+            <div class="form-field"><label for="taf-containment">Containment Points</label><textarea id="taf-containment" placeholder="Containment points..."></textarea></div>
+            <div class="form-field full"><label for="taf-overwatch">Overwatch / Sniper Positions</label><textarea id="taf-overwatch" placeholder="Overwatch positions..."></textarea></div>
+            <div class="form-field full"><label for="taf-incidents">Prior Incidents</label><textarea id="taf-incidents" placeholder="Date | Type | Reference&#10;Date | Type | Reference&#10;Date | Type | Reference"></textarea></div>
+            <div class="form-field full"><label for="taf-trends">Historical Trends Summary</label><textarea id="taf-trends" placeholder="Summarize historical trends."></textarea></div>
+            <div class="form-field full"><label for="taf-action-plan">Preliminary Action Plan Draft</label><textarea id="taf-action-plan" placeholder="Draft action plan."></textarea></div>
+            <div class="form-field full"><label for="taf-additional">Additional Notes, Tips &amp; Pointers</label><textarea id="taf-additional" placeholder="Additional notes."></textarea></div>
+            <div class="form-field"><label for="taf-prepared">Prepared By</label><input id="taf-prepared" placeholder="Deputy Firstname Lastname"></div>
+            <div class="form-field"><label for="taf-reviewed">Reviewed / Approved By</label><input id="taf-reviewed" placeholder="Approving member"></div>
+            <div class="form-field"><label for="taf-review-date">Next Scheduled Review</label><input id="taf-review-date" placeholder="DD/MMM/YYYY"></div>
+          </div>
+          <div class="form-actions"><button class="button" id="generate-taf" type="button">Generate TAF BBCode</button></div>
         </div>
 
         <aside class="format-panel output-panel">
@@ -2012,6 +2062,78 @@ This is not possible with how Sesh is used in the LSSD Discord. Per Biscuit, it 
       showToast('Air rescue BBCode generated.');
     }
 
+    function imageOrText(value, fallback) {
+      const text = value.trim();
+      return text ? text : fallback;
+    }
+
+    function generateTaf() {
+      const team = [...document.querySelectorAll('#taf-team input')].map(input => input.value.trim()).filter(Boolean);
+      const splitLines = id => value(id).split('\n').map(line => line.trim()).filter(Boolean);
+      const photo = value('taf-location-photo');
+      const lines = [
+        '[divbox=white][center][sebheader][/center]',
+        '[hr][/hr]',
+        `[divbox=black][color=white][b][center]${value('taf-number') || 'TAF#26-002'}[/center][/b][/color][/divbox]`,
+        `[divbox=#8B0000][color=white][b][center]CLASSIFICATION / SENSITIVITY: ${value('taf-classification') || 'Classification'} [/center][/b][/color][/divbox]`,
+        '[table=Arial][tr]',
+        `[td][b]DATE OF ASSESSMENT:[/b] ${value('taf-date') || 'DD/MMM/YYYY'} [/td]`,
+        `[td][b]LOCATION NAME:[/b] ${value('taf-location') || 'Location Name'} [/td]`,
+        '[/tr][tr]',
+        `[td][b]ADDRESS:[/b] ${value('taf-address') || 'Location Address'} [/td]`,
+        `[td][b]ESTABLISHMENT TYPE:[/b] ${value('taf-establishment') || 'Establishment Type'}[/td]`,
+        '[/tr][tr]',
+        `[td][b]THREAT CATEGORY:[/b]${value('taf-threat') || 'LOW'}[/td]`,
+        `[td][b]LEAD ASSESSOR:[/b] ${value('taf-lead') || 'Deputy Firstname Lastname'}[/td]`,
+        '[/tr][/table]',
+        '[size=85][u][b]ASSESSMENT TEAM[/b][/u]', '[list]',
+        ...(team.length ? team : ['Deputy Firstname Lastname']).map(name => `[*] ${name}`),
+        '[/list]',
+        '[u][b]POINT OF CONTACT (BUSINESS / MANAGEMENT)[/b][/u]', '[list]',
+        `[*][b]Full Name:[/b] ${value('taf-poc-name') || 'Firstname Lastname'}`,
+        `[*][b]Position / Title:[/b] ${value('taf-poc-position') || 'Position'}`,
+        `[*][b]Phone Number:[/b] ${value('taf-poc-phone') || 'Phone Number'}`,
+        `[*][b]Alternate Contact:[/b] ${value('taf-poc-alternate') || 'Alternate Contact'}`,
+        `[*][b]Preferred Method of Contact:[/b] ${value('taf-poc-method') || 'Method'}`,
+        '[/list][/size]',
+        '[divbox=white][center][b]LOCATION OVERVIEW[/b][/center]', '[size=85]', `[center]${photo ? (photo.includes('[img]') ? photo : `[img]${photo}[/img]`) : '[b]Location photo to be added[/b]'}[/center]`, '[/size][/divbox]',
+        '[divbox=white][center][b]EXTERIOR PHOTOGRAPHS[/b][/center]', '[size=85][center]', ...(splitLines('taf-exterior').map(line => line.includes('[img]') ? line : `[img]${line}[/img]`)), '[/center][/size][/divbox]',
+        '[divbox=white][center][b]INTERIOR PHOTOGRAPHS[/b][/center]', '[size=85][center]', ...(splitLines('taf-interior').map(line => line.includes('[img]') ? line : `[img]${line}[/img]`)), '[/center][/size][/divbox]',
+        '[divbox=white][center][b]FLOOR PLANS & BUILDING LAYOUT[/b][/center]', imageOrText(value('taf-floor-plan'), 'Floor plan image link'),
+        '[divbox=white][center][b]ACCESS POINTS & SECURITY FEATURES[/b][/center]', '[size=85]',
+        '[u][b]Entrances & Exits:[/b][/u]', '[list]', ...(splitLines('taf-entry').map(line => `[*] ${line}`)), '[/list]',
+        '[u][b]On-Site Security Personnel:[/b][/u]', '[list]', ...(splitLines('taf-security-personnel').map(line => `[*] ${line}`)), '[/list]',
+        '[u][b]Surveillance Systems (CCTV, monitoring, coverage):[/b][/u]', '[list]', ...(splitLines('taf-cctv').map(line => `[*] ${line}`)), '[/list]',
+        '[u][b]Alarm & Panic Systems:[/b][/u]', '[list]', ...(splitLines('taf-alarms').map(line => `[*] ${line}`)), '[/list]',
+        '[u][b]Vaults, Safes, or Restricted Areas:[/b][/u]', '[list]', ...(splitLines('taf-vaults').map(line => `[*] ${line}`)), '[/list][/size][/divbox]',
+        '[divbox=white][center][b]OPERATING PROFILE & AREA CONTEXT[/b][/center]', '[size=85]',
+        '[u][b]Regular Operating Hours:[/b][/u]', '[list]', ...(splitLines('taf-hours').map(line => `[*]${line}`)), '[/list]',
+        '[u][b]Employee Presence:[/b][/u]', '[list]', `[*][b]Average Staff On-Site:[/b] ${value('taf-employees') || 'Average employee presence'}`, '[/list]',
+        '[u][b]Surrounding Area:[/b][/u]', '[list]',
+        `[*][b]Neighborhood / District:[/b] ${value('taf-district') || 'District'}`,
+        `[*][b]Character of Area (commercial, residential, mixed):[/b] ${value('taf-area-type') || 'Type of District'}`,
+        `[*][b]Nearby Landmarks:[/b] ${value('taf-landmarks') || 'Landmarks'}`,
+        `[*][b]Public Transit Access:[/b] ${value('taf-transit')}`,
+        `[*][b]Parking Availability:[/b] ${value('taf-parking')}`,
+        `[*][b]Notable Nearby Businesses or Points of Interest:[/b] ${value('taf-nearby') || 'Notable nearby businesses'}`,
+        '[/list]', '[u][b]Additional Notes on Area Foot Traffic & Environment:[/b][/u]', value('taf-environment') || 'Additional environment notes', '[/size][/divbox]',
+        '[divbox=white][center][b]TACTICAL CONSIDERATIONS[/b][/center]', '[size=85]',
+        '[u][b]Approach & Staging Areas:[/b][/u]', '[list]', ...(splitLines('taf-approach').map(line => `[*] ${line}`)), '[/list]',
+        '[u][b]Containment Points:[/b][/u]', '[list]', ...(splitLines('taf-containment').map(line => `[*] ${line}`)), '[/list]',
+        '[u][b]Overwatch / Sniper Positions:[/b][/u]', '[list]', ...(splitLines('taf-overwatch').map(line => `[*] ${line}`)), '[/list][/size][/divbox]',
+        '[divbox=white][center][b]PRIOR INCIDENTS AT LOCATION[/b][/center]', '[size=85][list]',
+        ...(splitLines('taf-incidents').length ? splitLines('taf-incidents').map(line => `[*]${line}`) : ['[*]Date: | [b]Type:[/b] | [b]Reference:[/b]']),
+        '[/list]', '[u][b]Summary of Historical Trends:[/b][/u]', value('taf-trends'), '[/size][/divbox]',
+        '[divbox=white][center][b]PRELIMINARY ACTION PLAN DRAFT[/b][/center]', '[size=85]', value('taf-action-plan'), '[/size][/divbox]',
+        '[divbox=white][center][b]ADDITIONAL NOTES, TIPS & POINTERS[/b][/center]', '[size=85]', value('taf-additional') || 'Additional notes paragraph', '[/size][/divbox]',
+        '[divbox=white][center][b]REVIEW & DISTRIBUTION[/b][/center]', '[size=85][u][b]Prepared By:[/b][/u]', '[list]', `[*] ${value('taf-prepared') || 'DEPUTY NAME'}`, '[/list]',
+        '[u][b]Reviewed / Approved By:[/b][/u]', '[list]', `[*] ${value('taf-reviewed')}`, '[/list]',
+        '[u][b]Next Scheduled Review:[/b][/u]', '[list]', `[*] ${value('taf-review-date')}`, '[/list][/size][/divbox][/divbox]'
+      ];
+      document.getElementById('bbcode-output').value = lines.join('\n');
+      showToast('Target Assessment File BBCode generated.');
+    }
+
     function generateK9Report() {
       const unitLogos = {
         csd: 'https://i.imgur.com/Oln4e7O.png',
@@ -2297,6 +2419,7 @@ This is not possible with how Sesh is used in the LSSD Discord. Per Biscuit, it 
     document.getElementById('generate-ground-rescue').addEventListener('click', generateGroundRescue);
     document.getElementById('generate-air-rescue').addEventListener('click', generateAirRescue);
     document.getElementById('generate-k9').addEventListener('click', generateK9Report);
+    document.getElementById('generate-taf').addEventListener('click', generateTaf);
     document.getElementById('k9-bite').addEventListener('change', event => {
       document.getElementById('k9-bite-details-field').classList.toggle('hidden', !event.target.checked);
       document.getElementById('k9-medical-care-field').classList.toggle('hidden', !event.target.checked);
@@ -2309,10 +2432,10 @@ This is not possible with how Sesh is used in the LSSD Discord. Per Biscuit, it 
       catch { output.select(); document.execCommand('copy'); showToast('BBCode copied to clipboard.'); }
     });
 
-    for (const tabName of ['incident', 'schedule', 'attendance', 'ground-rescue', 'air-rescue', 'k9']) {
+    for (const tabName of ['incident', 'schedule', 'attendance', 'ground-rescue', 'air-rescue', 'k9', 'taf']) {
       document.getElementById(`${tabName}-tab`).addEventListener('click', () => {
         activeFormat = tabName;
-        for (const name of ['incident', 'schedule', 'attendance', 'ground-rescue', 'air-rescue', 'k9']) {
+        for (const name of ['incident', 'schedule', 'attendance', 'ground-rescue', 'air-rescue', 'k9', 'taf']) {
           const selected = name === tabName;
           document.getElementById(`${name}-tab`).setAttribute('aria-selected', String(selected));
           document.getElementById(`${name}-form`).classList.toggle('hidden', !selected);
@@ -2326,6 +2449,7 @@ This is not possible with how Sesh is used in the LSSD Discord. Per Biscuit, it 
     for (let index = 0; index < 3; index++) addMember('attendance-other-participants', '', 'FIRSTNAME LASTNAME');
     for (let index = 0; index < 3; index++) addMember('ground-members');
     for (let index = 0; index < 3; index++) addMember('air-members');
+    for (let index = 0; index < 3; index++) addMember('taf-team');
 
     document.getElementById('add-area').addEventListener('click', () => {
       const select = document.getElementById('new-area-name');
