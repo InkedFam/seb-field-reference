@@ -313,6 +313,23 @@
     .preset-slots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; margin: 0; padding: 0; list-style: none; }
     .preset-slots li { padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 11px; overflow-wrap: anywhere; }
     .preset-empty-note { margin: 12px 0 0; color: var(--muted); font-size: 11px; }
+    .roster-toolbar { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .roster-toolbar .search-field { max-width: 420px; flex: 1; }
+    .roster-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .roster-card { min-width: 0; padding: 16px; background: var(--panel); border: 1px solid var(--line); border-top: 3px solid #78846f; border-radius: 3px; }
+    .roster-card h3 { margin-bottom: 12px; font-family: var(--serif); font-size: 19px; font-weight: 500; }
+    .roster-list { display: grid; gap: 8px; }
+    .roster-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 9px 0; border-top: 1px solid var(--line); }
+    .roster-row:first-child { border-top: 0; }
+    .roster-person { min-width: 0; }
+    .roster-name { display: block; color: var(--ink); font-size: 12px; font-weight: 800; overflow-wrap: anywhere; }
+    .roster-name.team-red { color: #9a5148; }
+    .roster-name.team-blue { color: #537b8c; }
+    .roster-assignment { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; }
+    .roster-contact { display: grid; justify-items: end; gap: 4px; }
+    .roster-contact button { min-width: 92px; min-height: 28px; padding: 4px 7px; color: #f4f6f0; background: rgba(0, 0, 0, .12); border: 1px solid #697765; border-radius: 3px; font-size: 10px; font-weight: 700; text-align: right; overflow-wrap: anywhere; }
+    .roster-contact button:hover { color: white; background: var(--green); border-color: var(--green); }
+    .roster-note { margin: 12px 0 0; color: var(--muted); font-size: 10px; }
     .changelog-content { max-width: 900px; }
     .changelog-entry { padding: 17px 0; border-top: 1px solid var(--line); }
     .changelog-entry h3 { margin-bottom: 10px; font-family: var(--serif); font-size: 20px; font-weight: 500; }
@@ -455,7 +472,10 @@
       .sod-event-card.has-photo { grid-template-columns: minmax(0, 145px) minmax(0, 1fr); gap: 12px; }
       .back-to-top { right: 14px; bottom: 62px; width: 42px; height: 42px; }
       .format-layout { grid-template-columns: 1fr; }
-      .preset-detail, .preset-slots { grid-template-columns: 1fr; }
+      .preset-detail, .preset-slots, .roster-grid { grid-template-columns: 1fr; }
+      .roster-row { grid-template-columns: 1fr; }
+      .roster-contact { justify-items: start; }
+      .roster-contact button { min-width: 0; text-align: left; }
       .weapon-key-grid { grid-template-columns: 1fr; }
       .changelog-contributors ul { grid-template-columns: 1fr; }
       .output-panel { position: static; }
@@ -532,6 +552,7 @@
         <button class="nav-tab" id="resources-tab" type="button" role="tab" aria-selected="true" aria-controls="resources-view" data-view-target="resources">🧭 SEB Resources</button>
         <button class="nav-tab" id="formats-tab" type="button" role="tab" aria-selected="false" aria-controls="formats-view" data-view-target="formats">📝 Paperwork Generators</button>
         <button class="nav-tab" id="presets-tab" type="button" role="tab" aria-selected="false" aria-controls="presets-view" data-view-target="presets">👕 Preset Uniforms</button>
+        <button class="nav-tab" id="roster-tab" type="button" role="tab" aria-selected="false" aria-controls="roster-view" data-view-target="roster">☎️ SEB Phone Roster</button>
         <button class="nav-tab" id="changelog-tab" type="button" role="tab" aria-selected="false" aria-controls="changelog-view" data-view-target="changelog">📜 Changelog</button>
       </nav>
 <!--       <datalist id="callsign-options">
@@ -565,6 +586,7 @@
           <button class="button-link primary" type="button" data-view-target="resources">🧭 SEB Resources</button>
           <button class="button-link secondary" type="button" data-view-target="formats">📝 Paperwork Generators</button>
           <button class="button-link secondary" type="button" data-view-target="presets">👕 Preset Uniforms</button>
+          <button class="button-link secondary" type="button" data-view-target="roster">☎️ SEB Phone Roster</button>
           <button class="button-link secondary" id="sod-calendar-button" type="button" aria-controls="sod-calendar-view" data-view-target="sod-calendar">📅 SOD Calendar</button>
           <!-- <a class="button-link secondary" href="legacy.html">The Legacy</a> -->
         </div>
@@ -576,6 +598,7 @@
           <div class="team-link"><span aria-hidden="true">📋</span><a href="https://lssd.gta.world/viewtopic.php?t=26016" target="_blank" rel="noopener noreferrer" data-resource-placeholder>SEB: Reference Manual</a></div>
           <div class="team-link"><span aria-hidden="true">📚</span><a href="https://docs.google.com/spreadsheets/d/1jJFC9-c2xmW4rMvGKRXDH1GTEXAAZuKqlykBqS9A4i8/edit?gid=952360740#gid=952360740" target="_blank" rel="noopener noreferrer" data-resource-placeholder>SEB: Uniforms Spreadsheet</a></div>
           <div class="team-link"><span aria-hidden="true">👥</span><a href="https://fp.booskit.dev/lssd/roster?roster=SOD" target="_blank" rel="noopener noreferrer" data-resource-placeholder>SEB: Roster</a></div>
+          <div class="team-link"><span aria-hidden="true">☎️</span><button class="quick-link-action" type="button" data-view-target="roster">SEB Phone Roster</button></div>
           <div class="team-link"><span aria-hidden="true">📡</span><a href="https://lssd.gta.world/viewtopic.php?t=35031" target="_blank" rel="noopener noreferrer" data-resource-placeholder>SEB: Orders Book</a></div>
           <div class="team-link"><span aria-hidden="true">🌊</span><a href="https://lssd.gta.world/viewtopic.php?t=28362" target="_blank" rel="noopener noreferrer">Maritime Operations Manual</a></div>
           <div class="team-link"><span aria-hidden="true">🗣️</span><a href="https://lssd.gta.world/viewtopic.php?t=6064" target="_blank" rel="noopener noreferrer">Crisis Negotiation Manual</a></div>
@@ -928,6 +951,21 @@
       </section>
     </div>
 
+    <div class="page-view hidden" id="roster-view" role="tabpanel" aria-labelledby="roster-tab" aria-hidden="true">
+      <section class="section" id="phone-roster" aria-labelledby="roster-title">
+        <div class="section-heading">
+          <div><span class="section-kicker">Current contacts</span><h2 id="roster-title">SEB Phone Roster</h2></div>
+          <p>Work phone numbers and assignments for Special Enforcement Bureau command and details.</p>
+        </div>
+        <div class="roster-toolbar">
+          <label class="search-field"><span aria-hidden="true">⌕</span><input id="roster-search" type="search" placeholder="Search name, rank, team, assignment, or phone" aria-label="Search the SEB phone roster"></label>
+          <span class="search-count" id="roster-count"></span>
+        </div>
+        <div class="roster-grid" id="roster-grid"></div>
+        <p class="roster-note">Phone contacts are for authorized department use. Click a phone value to copy it.</p>
+      </section>
+    </div>
+
     <div class="page-view hidden" id="changelog-view" role="tabpanel" aria-labelledby="changelog-tab" aria-hidden="true">
       <section class="section" id="changelog-section" aria-labelledby="changelog-title">
         <div class="section-heading">
@@ -1153,6 +1191,58 @@
         Hands: { model: '', texture: '' },
       },
     };
+    const sebPhoneRoster = [{
+      title: 'Special Operations Division',
+      entries: [
+        { name: 'VACANT', rank: 'Division Chief', phone: 'N/A' },
+        { name: 'Luke Harrison', rank: 'Commander', phone: '81420' }
+      ]
+    }, {
+      title: 'SEB Command',
+      entries: [
+        { name: 'Nicholas Sutherland', rank: 'A/Captain', phone: '9740106' },
+        { name: 'Luis Pineda', rank: 'Operations Lieutenant', phone: '92922951' },
+        { name: 'VACANT', rank: 'Operations Sergeant', phone: 'N/A' }
+      ]
+    }, {
+      title: 'Special Enforcement Detail Command',
+      entries: [{ name: 'Emilio Ochoa', rank: 'A/Lieutenant', phone: '60572208' }]
+    }, {
+      title: 'Training Team Command',
+      entries: [
+        { name: 'Beau Lawson', rank: 'Lieutenant', phone: '10401533' },
+      ]
+    }, {
+      title: 'Special Enforcement Detail - Team Leaders',
+      entries: [
+        { name: 'Jordan Hughes', rank: 'A/Sergeant', phone: '17697809', team: 'Red', shift: 'EM', assignment: 'Team Leader' },
+        { name: 'VACANT', rank: 'Sergeant', phone: 'N/A', team: 'Red', shift: 'PM', assignment: 'Team Leader' },
+        { name: 'VACANT', rank: 'Sergeant', phone: 'N/A', team: 'Blue', shift: 'EM', assignment: 'Team Leader' },
+        { name: 'VACANT', rank: 'Sergeant', phone: '', team: 'Blue', shift: 'PM', assignment: 'Team Leader' }
+      ]
+    }, {
+      title: 'Special Enforcement Detail - Team Scouts',
+      entries: [
+        { name: 'VACANT', rank: 'Deputy Sheriff', phone: 'N/A', team: 'Red', shift: 'EM', assignment: 'Team Scout' },
+        { name: 'Brandon Castillo', rank: 'Deputy Sheriff', phone: '06019225', team: 'Red', shift: 'PM', assignment: 'Team Scout' },
+        { name: 'Matthew Soto', rank: 'Deputy Sheriff', phone: '84055085', team: 'Blue', shift: 'EM', assignment: 'Team Scout' },
+        { name: 'Erik Russo', rank: 'Deputy Sheriff', phone: '13933285', team: 'Blue', shift: 'PM', assignment: 'Team Scout' }
+      ]
+    }, {
+      title: 'Canine Services Detail Command',
+      entries: [
+        { name: 'VACANT', rank: 'Lieutenant', phone: 'N/A' },
+        { name: 'Dylan Carver', rank: 'A/Sergeant', phone: '17175' },
+        { name: 'Shamar Hockley', rank: 'Senior Canine Handler', phone: 'N/A' }
+      ]
+    }, {
+      title: 'Emergency Services Detail Command',
+      entries: [
+        { name: 'VACANT', rank: 'Lieutenant', phone: '' },
+        { name: 'Christopher Young', rank: 'A/Sergeant', phone: '67711142' },
+        { name: 'Carlos Carvalho', rank: 'Crew Chief', phone: '83268498' }
+      ]
+    }];
     const uniformPresets = [{
       name: 'Maritime',
       image: 'https://i.postimg.cc/WpJQPvvq/maritimemale.png',
@@ -1379,6 +1469,35 @@
     }
 
     let selectedUniformPreset = 0;
+
+    function rosterSearchText(group, entry) {
+      return [group.title, entry.rank, entry.name, entry.team, entry.shift, entry.assignment, entry.phone].filter(Boolean).join(' ');
+    }
+
+    function renderPhoneRoster() {
+      const query = document.getElementById('roster-search').value.trim().toLocaleLowerCase();
+      const grid = document.getElementById('roster-grid');
+      let visibleCount = 0;
+      grid.innerHTML = sebPhoneRoster.map(group => {
+        const entries = group.entries.filter(entry => !query || rosterSearchText(group, entry).toLocaleLowerCase().includes(query));
+        if (query && !entries.length) return '';
+        visibleCount += entries.length;
+        return `<article class="roster-card searchable" data-search="${escapeHtml(rosterSearchText(group, {}))}">
+          <h3>${escapeHtml(group.title)}</h3>
+          <div class="roster-list">${entries.length ? entries.map(entry => {
+            const teamClass = entry.team ? ` team-${entry.team.toLocaleLowerCase()}` : '';
+            const assignment = [entry.team && `${entry.team} Team`, entry.shift && `(${entry.shift})`, entry.assignment].filter(Boolean).join(' · ');
+            const phone = entry.phone || 'N/A';
+            return `<div class="roster-row">
+              <div class="roster-person"><strong class="roster-name${teamClass}">${entry.team ? `${escapeHtml(entry.team)} Team · ${escapeHtml(entry.shift || '')} · ` : ''}${escapeHtml(entry.rank)} ${escapeHtml(entry.name)}</strong>${assignment ? `<span class="roster-assignment">${escapeHtml(entry.assignment || assignment)}</span>` : ''}</div>
+              <div class="roster-contact"><button type="button" data-copy-roster="phone" data-copy-value="${escapeHtml(phone)}" title="Copy work phone">☎ ${escapeHtml(phone)}</button></div>
+            </div>`;
+          }).join('') : '<p class="empty-state">No team member entries have been added yet.</p>'}</div>
+        </article>`;
+      }).join('');
+      document.getElementById('roster-count').textContent = `${visibleCount} contact${visibleCount === 1 ? '' : 's'}`;
+      if (!visibleCount) grid.innerHTML = '<p class="empty-state">No matching roster contacts.</p>';
+    }
 
     function renderUniformPresets() {
       const buttons = document.getElementById('preset-uniform-buttons');
@@ -2354,7 +2473,7 @@ This is not possible with how Sesh is used in the LSSD Discord. Per Biscuit, it 
     }
     document.querySelectorAll('[data-view-target]').forEach(button => button.addEventListener('click', () => {
       const selectedView = button.dataset.viewTarget;
-      for (const view of ['resources', 'formats', 'presets', 'sod-calendar', 'changelog']) {
+      for (const view of ['resources', 'formats', 'presets', 'roster', 'sod-calendar', 'changelog']) {
         const isSelected = view === selectedView;
         document.getElementById(`${view}-view`).classList.toggle('hidden', !isSelected);
         document.getElementById(`${view}-view`).setAttribute('aria-hidden', String(!isSelected));
@@ -2372,6 +2491,13 @@ This is not possible with how Sesh is used in the LSSD Discord. Per Biscuit, it 
       document.getElementById(`${format}-tab`).click();
       document.getElementById('formats-view').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }));
+    document.getElementById('roster-search').addEventListener('input', renderPhoneRoster);
+    document.getElementById('roster-grid').addEventListener('click', async event => {
+      const button = event.target.closest('[data-copy-roster]');
+      if (!button) return;
+      try { await navigator.clipboard.writeText(button.dataset.copyValue); showToast('Work phone copied.'); }
+      catch { showToast('Clipboard access is unavailable.'); }
+    });
     document.getElementById('preset-uniform-buttons').addEventListener('click', event => {
       const button = event.target.closest('[data-preset-index]');
       if (!button) return;
@@ -2523,6 +2649,7 @@ This is not possible with how Sesh is used in the LSSD Discord. Per Biscuit, it 
 
     renderCatalog();
     renderUniformPresets();
+    renderPhoneRoster();
     renderChangelog();
     renderCustoms();
     renderUniforms();
