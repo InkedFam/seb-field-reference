@@ -295,7 +295,9 @@
     .form-option input { width: 16px; min-height: 16px; margin: 0; accent-color: var(--green); }
     .member-list { display: grid; gap: 7px; }
     .member-row { display: grid; grid-template-columns: 1fr 34px; gap: 6px; }
+    .member-row.has-rank { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr) 34px; }
     .member-row input { min-width: 0; font-size: 12px; }
+    .member-row select { min-width: 0; font-size: 11px; }
     .output-panel { position: sticky; top: 86px; }
     .output-panel textarea { min-height: 430px; color: #e5e9df; background: #26372b; border-color: #26372b; font-family: Consolas, monospace; font-size: 11px; line-height: 1.55; }
     .output-panel textarea:focus { border-color: #83967f; }
@@ -784,7 +786,7 @@
             <div class="form-field"><label for="incident-ic">Incident Commander</label><input id="incident-ic" placeholder="Name Lastname"></div>
             <div class="form-field"><label for="incident-tc">Tactical Commander</label><input id="incident-tc" placeholder="Name Lastname"></div>
             <div class="form-field"><label for="incident-scout">Designated Scout</label><input id="incident-scout" placeholder="Name Lastname"></div>
-            <div class="form-field full"><span class="member-label">Responding Personnel</span><div class="member-list" id="incident-members"></div><button class="button secondary small" type="button" data-add-member="incident-members">＋ Add member</button></div>
+            <div class="form-field full"><span class="member-label">Responding Personnel</span><div class="member-list" id="incident-members"></div><button class="button secondary small" type="button" data-add-member="incident-members" data-member-rank="true">＋ Add member</button></div>
             <div class="form-field full"><label for="incident-narrative">Incident Narrative &amp; External References</label><textarea id="incident-narrative" placeholder="List the incident details and any external references."></textarea></div>
           </div>
           <div class="form-actions"><button class="button" id="generate-incident" type="button">Generate Incident BBCode</button></div>
@@ -824,7 +826,7 @@
             <div class="form-field"><label for="ground-authorized">Authorized By</label><input id="ground-authorized" placeholder="ESD LT/SGT/Crew Chief"></div>
             <div class="form-field"><label for="ground-ic">Incident Commander</label><input id="ground-ic" placeholder="Name Lastname"></div>
             <div class="form-field"><label for="ground-crew-chief">Crew Chief</label><input id="ground-crew-chief" placeholder="Name Lastname"></div>
-            <div class="form-field full"><span class="member-label">Responding Personnel</span><div class="member-list" id="ground-members"></div><button class="button secondary small" type="button" data-add-member="ground-members">＋ Add deputy</button></div>
+            <div class="form-field full"><span class="member-label">Responding Personnel</span><div class="member-list" id="ground-members"></div><button class="button secondary small" type="button" data-add-member="ground-members" data-member-rank="true">＋ Add deputy</button></div>
             <div class="form-field full"><label for="ground-narrative">Incident Narrative &amp; External References</label><textarea id="ground-narrative" placeholder="List as needed."></textarea></div>
           </div>
           <div class="form-actions"><button class="button" id="generate-ground-rescue" type="button">Generate Ground Rescue BBCode</button></div>
@@ -842,7 +844,7 @@
             <div class="form-field"><label for="air-pilot">Pilot-in-Charge</label><input id="air-pilot" placeholder="Name Lastname"></div>
             <div class="form-field"><label for="air-copilot">Co-Pilot</label><input id="air-copilot" placeholder="Name Lastname"></div>
             <div class="form-field"><label for="air-crew-chief">Crew Chief</label><input id="air-crew-chief" placeholder="Name Lastname"></div>
-            <div class="form-field full"><span class="member-label">Responding Personnel</span><div class="member-list" id="air-members"></div><button class="button secondary small" type="button" data-add-member="air-members">＋ Add deputy</button></div>
+            <div class="form-field full"><span class="member-label">Responding Personnel</span><div class="member-list" id="air-members"></div><button class="button secondary small" type="button" data-add-member="air-members" data-member-rank="true">＋ Add deputy</button></div>
             <div class="form-field full"><label for="air-narrative">Incident Narrative &amp; External References</label><textarea id="air-narrative" placeholder="List as needed."></textarea></div>
           </div>
           <div class="form-actions"><button class="button" id="generate-air-rescue" type="button">Generate Air Rescue BBCode</button></div>
@@ -2039,10 +2041,13 @@ This is not possible with how Sesh is used in the LSSD Discord. Per Biscuit, it 
       }
     }
 
-    function addMember(containerId, value = '', placeholder = 'Deputy Sheriff Name Lastname') {
+    function addMember(containerId, value = '', placeholder = 'Name Lastname', withRank = false) {
       const row = document.createElement('div');
-      row.className = 'member-row';
-      row.innerHTML = `<input placeholder="${escapeHtml(placeholder)}" aria-label="Member name" value="${escapeHtml(value)}"><button class="slot-remove" type="button" aria-label="Remove member">×</button>`;
+      row.className = `member-row${withRank ? ' has-rank' : ''}`;
+      const rankSelector = withRank
+        ? '<select aria-label="Deputy rank"><option>Deputy Sheriff</option><option>Deputy Sheriff (Bonus I)</option><option>Deputy Sheriff (Bonus II)</option><option>Sergeant</option><option>Lieutenant</option></select>'
+        : '';
+      row.innerHTML = `${rankSelector}<input placeholder="${escapeHtml(placeholder)}" aria-label="Member name" value="${escapeHtml(value)}"><button class="slot-remove" type="button" aria-label="Remove member">×</button>`;
       row.querySelector('button').addEventListener('click', () => row.remove());
       document.getElementById(containerId).append(row);
     }
@@ -2051,7 +2056,10 @@ This is not possible with how Sesh is used in the LSSD Discord. Per Biscuit, it 
     function addLine(lines, label, content) { lines.push(`[b]${label}:[/b] ${content}`); }
 
     function generateIncident() {
-      const personnel = [...document.querySelectorAll('#incident-members input')].map(input => input.value.trim()).filter(Boolean);
+      const personnel = [...document.querySelectorAll('#incident-members .member-row')].map(row => {
+        const name = row.querySelector('input').value.trim();
+        return name ? `${row.querySelector('select').value} ${name}` : '';
+      }).filter(Boolean);
       const lines = [
         '[divbox=white][center][sebheader][/center]', '[hr][/hr]',
         `[divbox=black][color=white][b][center]${value('incident-id') || 'IL#YY-XXX'}[/center][/b][/color][/divbox]`,
@@ -2113,8 +2121,11 @@ This is not possible with how Sesh is used in the LSSD Discord. Per Biscuit, it 
     }
 
     function respondingPersonnel(containerId, fallbackCount) {
-      const names = [...document.querySelectorAll(`#${containerId} input`)].map(input => input.value.trim()).filter(Boolean);
-      return names.length ? names : Array(fallbackCount).fill('Deputy Name Lastname');
+      const personnel = [...document.querySelectorAll(`#${containerId} .member-row`)].map(row => {
+        const name = row.querySelector('input').value.trim();
+        return name ? `${row.querySelector('select').value} ${name}` : '';
+      }).filter(Boolean);
+      return personnel.length ? personnel : Array(fallbackCount).fill('Deputy Sheriff Name Lastname');
     }
 
     function generateGroundRescue() {
@@ -2568,13 +2579,13 @@ This is not possible with how Sesh is used in the LSSD Discord. Per Biscuit, it 
         }
       });
     }
-    document.querySelectorAll('[data-add-member]').forEach(button => button.addEventListener('click', () => addMember(button.dataset.addMember, '', button.dataset.memberPlaceholder)));
-    addMember('incident-members'); addMember('incident-members'); addMember('incident-members');
+    document.querySelectorAll('[data-add-member]').forEach(button => button.addEventListener('click', () => addMember(button.dataset.addMember, '', button.dataset.memberPlaceholder, button.dataset.memberRank === 'true')));
+    addMember('incident-members', '', 'Name Lastname', true); addMember('incident-members', '', 'Name Lastname', true); addMember('incident-members', '', 'Name Lastname', true);
     for (let index = 0; index < 3; index++) addMember('attendance-instructors', '', 'FIRSTNAME LASTNAME');
     for (let index = 0; index < 7; index++) addMember('attendance-team-members', '', 'FIRSTNAME LASTNAME');
     for (let index = 0; index < 3; index++) addMember('attendance-other-participants', '', 'FIRSTNAME LASTNAME');
-    for (let index = 0; index < 3; index++) addMember('ground-members');
-    for (let index = 0; index < 3; index++) addMember('air-members');
+    for (let index = 0; index < 3; index++) addMember('ground-members', '', 'Name Lastname', true);
+    for (let index = 0; index < 3; index++) addMember('air-members', '', 'Name Lastname', true);
     for (let index = 0; index < 3; index++) addMember('taf-team');
 
     document.getElementById('add-area').addEventListener('click', () => {
