@@ -5,12 +5,12 @@
 - Added medical-care choices to Bite reports and matched the Quick Link button text to its surrounding links.
 - Removed the Outfits editor and stored data; clothing-kit imports and exports now contain Customs and Uniforms only.
 
-## 2.0 - Explosive Categories
+## 1.9.2 - Explosive Categories
 
 - Added a Hostage Rescue Tactics Manual Quick Link to SEB resources.
 - Added multi-select category filters to Equipment and Weapons, with ALL restoring the full section.
 
-## 1.9 - SEB Phone Roster
+## 1.9.1 - SEB Phone Roster
 
 - Added a searchable SEB Phone Roster view with command and detail contacts.
 - Added copyable work phone values, team and shift formatting, and a dedicated team-member roster section for Special Enforcement Detail personnel.
