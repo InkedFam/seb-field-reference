@@ -315,6 +315,9 @@
     .preset-slots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; margin: 0; padding: 0; list-style: none; }
     .preset-slots li { padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 11px; overflow-wrap: anywhere; }
     .preset-empty-note { margin: 12px 0 0; color: var(--muted); font-size: 11px; }
+    .category-filters { display: flex; flex-wrap: wrap; gap: 6px; margin: -8px 0 16px; }
+    .category-filter { min-height: 32px; padding: 5px 9px; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 3px; font-size: 10px; font-weight: 800; }
+    .category-filter[aria-pressed="true"] { color: white; background: var(--green); border-color: var(--green); }
     .roster-toolbar { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
     .roster-toolbar .search-field { max-width: 420px; flex: 1; }
     .roster-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
@@ -604,6 +607,7 @@
           <div class="team-link"><span aria-hidden="true">📡</span><a href="https://lssd.gta.world/viewtopic.php?t=35031" target="_blank" rel="noopener noreferrer" data-resource-placeholder>SEB: Orders Book</a></div>
           <div class="team-link"><span aria-hidden="true">🌊</span><a href="https://lssd.gta.world/viewtopic.php?t=28362" target="_blank" rel="noopener noreferrer">Maritime Operations Manual</a></div>
           <div class="team-link"><span aria-hidden="true">🗣️</span><a href="https://lssd.gta.world/viewtopic.php?t=6064" target="_blank" rel="noopener noreferrer">Crisis Negotiation Manual</a></div>
+          <div class="team-link"><span aria-hidden="true">🧍</span><a href="https://lssd.gta.world/viewtopic.php?t=73953" target="_blank" rel="noopener noreferrer">Hostage Rescue Tactics Manual</a></div>
           <div class="team-link"><span aria-hidden="true">🚁</span><a href="https://lssd.gta.world/viewtopic.php?t=27037" target="_blank" rel="noopener noreferrer">Air Operations Manual</a></div>
           <div class="team-link"><span aria-hidden="true">🗺️</span><a href="https://cdn.discordapp.com/attachments/1353490387859148827/1557118647468691566/seb_parking_planV2.png?backend=b2&ex=6ac6a33f&is=6ac551bf&hm=66b4f30d5c8a2758f38601dabe1e7bd90a0029afab28e79c2afa872130804e3e&" target="_blank" rel="noopener noreferrer">EBTF Parking Plan Map</a></div>
           <div class="team-link"><span aria-hidden="true">🚓</span><a href="https://fp.booskit.dev/lssd/roster?roster=FLEETR" target="_blank" rel="noopener noreferrer">Fleet Roster</a></div>
@@ -667,12 +671,14 @@
         <div><span class="section-kicker">02 / Loadout</span><h2>Equipment</h2></div>
         <p>Model and texture IDs match the selected character model. Verify IDs after game updates.</p>
       </div>
+      <div class="category-filters" id="equipment-category-filters" role="group" aria-label="Filter equipment by category"></div>
       <div class="catalog-grid" id="equipment-list"></div>
 
       <div class="section-heading" id="weapons-section" style="margin-top:38px">
         <div><span class="section-kicker">03 / Armory</span><h2>Weapons</h2></div>
         <p>See Bureau Orders for the latest information on weapon availability and specifications.</p>
       </div>
+      <div class="category-filters" id="weapon-category-filters" role="group" aria-label="Filter weapons by category"></div>
       <div class="catalog-grid" id="weapon-list"></div>
 
       <details class="weapon-key-panel" id="wa-strings-section">
@@ -1080,7 +1086,7 @@
       { name: 'CORE Articulating Scope Inspection Kit', category: 'Team Equipment', image: 'https://www.tacticalelectronics.com/wp-content/uploads/CORE-Tactical-Kit_2_FeatureProduct-1.png', description: 'Inspection camera system with observation options and accessories for viewing concealed or obstructed spaces. Use in accordance with team training and policy.', slot: "/snakecam" },
       { name: 'CORE Monitor', category: 'Team Equipment', image: 'https://www.tacticalelectronics.com/wp-content/uploads/2017-Action-_0959-1024x683.jpg', description: 'Five-inch monitor worn on the forearm to receive the inspection scope’s secure live view.', slot: "/snakecam" },
       { name: 'Protech Body Bunker Level IIIA Shield', category: 'Team Equipment', image: 'https://i.imgur.com/iAsotKz.png', description: 'Viewport-equipped ballistic shield with stand-alone and multi-position carrying options.', slot: "/takeshield" },
-      { name: 'Blackhawk Dynamic Entry Hallagan Tool', category: 'Team Equipment', image: 'https://i.postimg.cc/c4KMtBHT/blackhawk-dynamic-entry-stainless-hallagan-tool-special-operations-tactical-gear-australia-1200x.png', description: 'Insulated stainless-steel entry tool with a guarded grip and anti-slip working surfaces.', take: "15" },
+      { name: 'Blackhawk Dynamic Entry Halligan Tool', category: 'Team Equipment', image: 'https://i.postimg.cc/c4KMtBHT/blackhawk-dynamic-entry-stainless-hallagan-tool-special-operations-tactical-gear-australia-1200x.png', description: 'Insulated stainless-steel entry tool with a guarded grip and anti-slip working surfaces.', take: "15" },
       { name: 'Blackhawk CQB Ram', category: 'Team Equipment', image: 'https://i.postimg.cc/wTtcRQvw/20000-13-blackhawk-dynamic-entrty-cqb-ramme.png', description: 'Compact, non-conductive breaching ram intended for lightweight doors and confined working spaces.' },
       { name: "Blackhawk Dynamic Entry Thor's Hammer", category: 'Team Equipment', image: 'https://i.postimg.cc/DyWd4PZj/BLKDETH.png', description: 'Versatile battering tool listed for entry operations against lightweight doors.', take: "16" },
       { name: 'Bosch GBH Li-ion SDS Plus Hammer Drill', category: 'Team Equipment', image: 'https://i.postimg.cc/ZnN82JXP/drill.png', description: 'Cordless drill with hammer and chiseling modes, electronic cell protection, and mechanical safety clutch.' },
@@ -1100,7 +1106,7 @@
       { name: "Scuba Cylinder", category: 'Team Equipment', image: 'https://i.postimg.cc/T3c0vPL9/scubacylinder.png', description: 'A diving cylinder or diving gas cylinder is a gas cylinder used to store and transport high pressure gas used in diving operations.', slot: 'Undershirts (/scuba)', model: '243', texture: '0', modelF: "317" },
       { name: "Tattoo Cover", category: 'Team Equipment', image: 'https://i.postimg.cc/x1mLTbDC/tattoocover.png', description: 'Black, green, tan, or white tattoo covers for concealing sleeve tattoos during operations.', slot: 'Armor/Masks', model: '74 (Armor) / 237 (Masks)', texture: 'MULTI', modelF: "100", textureF: "MULTI" },
 
-  ].map(item => ({ model: '', texture: '', modelF: '', textureF: '', imageF: '', ...item }));
+  ].map(item => ({ model: '', texture: '', modelF: '', textureF: '', imageF: '', ...item, categories: classifyEquipment(item) }));
     const presetSlotNames = ['Masks', 'Torso', 'Pants', 'Shoes', 'Accessories', 'Undershirts', 'Armor', 'Decals', 'Shirts', 'Hats', 'Glasses', 'Ears', 'Hands', 'Watches', 'Bracelets'];
     const makePresetSlots = (maleIds, femaleIds = {}) => presetSlotNames.map(name => ({
       name,
@@ -1294,7 +1300,7 @@
       { name: 'Shrewsbury M24', image: 'https://i.postimg.cc/qqVT2gvD/m24.png', description: 'Only used by Long Rifle Team.', take: '32' },
       { name: 'Duke Hunter 700', image: 'https://i.postimg.cc/rsXk5zwQ/duke-700.png', description: 'Only used by Long Rifle Team.', take: '33' },
       { name: 'Precision Carbine', image: 'https://i.postimg.cc/6qrNcw81/precision-carbine.png', description: 'DO NOT USE', take: '34' }
-    ];
+    ].map(item => ({ ...item, categories: classifyWeapon(item) }));
     const vehicles = [
       { name: 'Tactical Armored Response Vehicle #1', image: 'https://i.postimg.cc/FRQsJ8bx/arv.png', plate: '12400865', description: 'Armored Response Vehicle for Tactical Incidents. Stationed at Eugene Biskaraat Training Facility.\n\nSeat 5: Bay Back Left\nSeat 6: Bay Back Right\nSeat 7: Hang Left Side\nSeat 8: Hang Right Side\nSeat 9: Hang Rear Left\nSeat 10: Hang Rear Right' },
       { name: 'Tactical Armored Response Vehicle #2', image: 'https://i.postimg.cc/FRQsJ8bx/arv.png', plate: '12400999', description: 'Armored Response Vehicle for Tactical Incidents. Stationed at Eugene Biskaraat Training Facility.\n\nSeat 5: Bay Back Left\nSeat 6: Bay Back Right\nSeat 7: Hang Left Side\nSeat 8: Hang Right Side\nSeat 9: Hang Rear Left\nSeat 10: Hang Rear Right' },
@@ -1400,9 +1406,56 @@
       }, { once: true }));
     }
 
+    const equipmentCategories = ['ALL', 'BREACH', 'COMMS', 'DIVE', 'LRT', 'MEDICAL', 'MISC', 'PPE'];
+    const weaponCategories = ['ALL', 'BREACH', 'RIFLE', 'SHOTGUN', 'SMG'];
+    const selectedEquipmentCategories = new Set();
+    const selectedWeaponCategories = new Set();
+
+    function classifyEquipment(item) {
+      const name = item.name.toLocaleUpperCase();
+      const text = [item.name, item.category, item.description, item.slot].join(' ').toLocaleUpperCase();
+      const categories = [];
+
+      if (item.category === 'Uniforms / PPE') categories.push('PPE');
+      if (/HALLIGAN|HAMMER|RAM|DRILL|CUTTER|EXPLOSIVE|BREACH|DOOR CHARGE|CUTTING SYSTEM|LADDER|HARNES/.test(text)) categories.push('BREACH');
+      if (/^(RADIO EARPIECE|PELTOR COMTACS|EARPIECE WITH MIC|CORE ARTICULATING SCOPE INSPECTION KIT|CORE MONITOR)$/.test(name)) categories.push('COMMS');
+      if (/SNIPER|PHANTOM|TRIPOD|BOONIE|LRT/.test(text)) categories.push('LRT');
+      if (/^(REACTOR-2 3\/2MM BACK ZIP FULL WETSUIT \(BLACK\)|OCEAN REEF SPACE EXTENDER|TECLINE RUBBER FINS JETSTREAM|REGULATOR|SCUBA CYLINDER)$/.test(name)) categories.push('DIVE');
+      if (/MEDICAL|LIFEPAK|TRAUMA|OXYGEN|AIRWAY/.test(text)) categories.push('MEDICAL');
+      return categories.length ? [...new Set(categories)] : ['MISC'];
+    }
+
+    function classifyWeapon(item) {
+      const text = [item.name, item.description].join(' ').toLocaleUpperCase();
+      if (/BREACHING SHOTGUN/.test(text)) return ['BREACH', 'SHOTGUN'];
+      if (/SLEDGE|HALLIGAN/.test(text)) return ['BREACH'];
+      if (/SHOTGUN|870|1301|SUPER 90/.test(text)) return ['SHOTGUN'];
+      if (/SMG|MP5|MP5K|MP5SD|MP5C|MP7/.test(text)) return ['SMG'];
+      return ['RIFLE'];
+    }
+
+    function matchesCategoryFilter(item, selectedCategories) {
+      return !selectedCategories.size || item.categories.some(category => selectedCategories.has(category));
+    }
+
+    function renderCategoryFilters(containerId, categories, selectedCategories, rerender) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = categories.map(category => `<button class="category-filter" type="button" data-category="${category}" aria-pressed="${category === 'ALL' ? selectedCategories.size === 0 : selectedCategories.has(category)}">${category}</button>`).join('');
+      container.onclick = event => {
+        const button = event.target.closest('[data-category]');
+        if (!button) return;
+        const category = button.dataset.category;
+        if (category === 'ALL') selectedCategories.clear();
+        else if (selectedCategories.has(category)) selectedCategories.delete(category);
+        else selectedCategories.add(category);
+        container.innerHTML = categories.map(option => `<button class="category-filter" type="button" data-category="${option}" aria-pressed="${option === 'ALL' ? selectedCategories.size === 0 : selectedCategories.has(option)}">${option}</button>`).join('');
+        rerender();
+      };
+    }
+
     function renderEquipment() {
       const equipmentList = document.getElementById('equipment-list');
-      equipmentList.innerHTML = equipment.map(item => {
+      equipmentList.innerHTML = equipment.filter(item => matchesCategoryFilter(item, selectedEquipmentCategories)).map(item => {
         const selectedModel = selectedIdGender === 'female' ? item.modelF : item.model;
         const selectedTexture = selectedIdGender === 'female' ? item.textureF : item.texture;
         const selectedImage = selectedIdGender === 'female' ? item.imageF || item.image : item.image;
@@ -1458,7 +1511,7 @@
       renderEquipment();
       renderVehicles();
       const weaponList = document.getElementById('weapon-list');
-      weaponList.innerHTML = weapons.map(item => `
+      weaponList.innerHTML = weapons.filter(item => matchesCategoryFilter(item, selectedWeaponCategories)).map(item => `
         <article class="catalog-card searchable" data-search="${escapeHtml([item.name, item.description, item.take].join(' '))}">
           <div class="catalog-image"><img src="${escapeHtml(item.image)}" alt="Placeholder image for ${escapeHtml(item.name)}"></div>
           <div class="catalog-content"><div class="take-code">/tw ${escapeHtml(item.take)}</div><h3>${escapeHtml(item.name)}</h3>${item.description ? `<p class="catalog-description">${escapeHtml(item.description)}</p>` : ''}</div>
@@ -2658,6 +2711,16 @@ This is not possible with how Sesh is used in the LSSD Discord. Per Biscuit, it 
       }
     });
 
+    renderCategoryFilters('equipment-category-filters', equipmentCategories, selectedEquipmentCategories, renderEquipment);
+    renderCategoryFilters('weapon-category-filters', weaponCategories, selectedWeaponCategories, () => {
+      const weaponList = document.getElementById('weapon-list');
+      weaponList.innerHTML = weapons.filter(item => matchesCategoryFilter(item, selectedWeaponCategories)).map(item => `
+        <article class="catalog-card searchable" data-search="${escapeHtml([item.name, item.description, item.take].join(' '))}">
+          <div class="catalog-image"><img src="${escapeHtml(item.image)}" alt="Placeholder image for ${escapeHtml(item.name)}"></div>
+          <div class="catalog-content"><div class="take-code">/tw ${escapeHtml(item.take)}</div><h3>${escapeHtml(item.name)}</h3>${item.description ? `<p class="catalog-description">${escapeHtml(item.description)}</p>` : ''}</div>
+        </article>`).join('');
+      addCatalogImageFallbacks(weaponList);
+    });
     renderCatalog();
     renderUniformPresets();
     renderPhoneRoster();
