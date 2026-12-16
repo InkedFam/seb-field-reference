@@ -198,7 +198,7 @@
     .section-heading h2 { margin-bottom: 12px; font-family: var(--serif); font-size: 29px; font-weight: 500; }
     .section-heading p { margin-bottom: 13px; color: var(--muted); font-size: 12px; }
     .section-kicker { display: block; margin-bottom: 5px; color: var(--orange); font-size: 10px; font-weight: 800; text-transform: uppercase; }
-    .search-row { display: flex; align-items: center; gap: 12px; margin: 20px 0 22px; }
+    .search-row { position: sticky; z-index: 9; top: var(--sticky-header-height, 88px); display: flex; align-items: center; gap: 12px; margin: 20px 0 22px; padding: 8px 0; background: var(--paper); }
     .search-field { position: relative; flex: 1; }
     .search-field span { position: absolute; top: 50%; left: 13px; color: #717a70; transform: translateY(-50%); }
     .search-field input { width: 100%; min-height: 44px; padding: 10px 40px; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 3px; outline: none; }
@@ -429,6 +429,7 @@
     .hero::before { background: repeating-linear-gradient(135deg, transparent 0 16px, rgba(255,255,255,.025) 16px 17px), linear-gradient(105deg, rgba(19,32,22,.34), transparent 70%); }
     .hero-logo { display: none; }
     .resource-strip { color: var(--ink); background: rgba(31, 47, 34, .92); border-color: var(--line); }
+    .search-row { background: rgba(24, 37, 27, .97); }
     .hero .hero-team-links { background: transparent; border: 0; border-top: 1px solid rgba(220,229,213,.24); }
     .resource-strip > span, .section-heading p, .catalog-meta, .catalog-description, .animation-description, .quiet-note, .form-hint, .site-footer { color: var(--muted); }
     .resource-strip a, .resource-link { color: #e3eadc; }
@@ -2381,6 +2382,15 @@ This is not possible with how Sesh is used in the LSSD Discord. Per Biscuit, it 
       document.getElementById('bbcode-output').value = lines.join('\n');
       showToast('K9 deployment BBCode generated.');
     }
+
+    const siteHeader = document.querySelector('.site-header');
+    function updateStickyHeaderHeight() {
+      if (!siteHeader) return;
+      document.documentElement.style.setProperty('--sticky-header-height', `${siteHeader.getBoundingClientRect().height}px`);
+    }
+    updateStickyHeaderHeight();
+    window.addEventListener('resize', updateStickyHeaderHeight);
+    if ('ResizeObserver' in window) new ResizeObserver(updateStickyHeaderHeight).observe(siteHeader);
 
     const callsignInput = document.getElementById('callsign');
     const callsignPreview = document.getElementById('callsign-preview');
