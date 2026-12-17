@@ -5,6 +5,10 @@
 - Added medical-care choices to Bite reports and matched the Quick Link button text to its surrounding links.
 - Removed the Outfits editor and stored data; clothing-kit imports and exports now contain Customs and Uniforms only.
 
+## 2.0 - Scout Tools
+
+- Added a dedicated Scout Tools operation workspace with team groups, manual personnel assignments, predefined roles, browser auto-save, plain-text copy, and active-plan reset.
+
 ## 1.9.2 - Explosive Categories
 
 - Added a Hostage Rescue Tactics Manual Quick Link to SEB resources.

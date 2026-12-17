@@ -335,6 +335,48 @@
     .roster-contact button { min-width: 92px; min-height: 28px; padding: 4px 7px; color: #f4f6f0; background: rgba(0, 0, 0, .12); border: 1px solid #697765; border-radius: 3px; font-size: 10px; font-weight: 700; text-align: right; overflow-wrap: anywhere; }
     .roster-contact button:hover { color: white; background: var(--green); border-color: var(--green); }
     .roster-note { margin: 12px 0 0; color: var(--muted); font-size: 10px; }
+    .scout-layout { display: grid; grid-template-columns: minmax(220px, .55fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+    .scout-plan { display: grid; gap: 12px; }
+    .scout-panel { min-width: 0; padding: 16px; background: var(--panel); border: 1px solid var(--line); border-top: 3px solid #78846f; border-radius: 3px; }
+    .scout-panel h3 { margin-bottom: 12px; font-family: var(--serif); font-size: 19px; font-weight: 500; }
+    .scout-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .scout-fields .full { grid-column: 1 / -1; }
+    .scout-team-toolbar { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+    .scout-team-toolbar input { flex: 1 1 180px; min-width: 0; }
+    .scout-preset { min-height: 33px; padding: 6px 9px; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 3px; font-size: 10px; font-weight: 800; }
+    .scout-preset:hover { color: white; background: var(--green); border-color: var(--green); }
+    .scout-teams { display: grid; gap: 12px; }
+    .scout-team { padding: 12px; background: rgba(0,0,0,.04); border: 1px solid var(--line); border-radius: 3px; }
+    .scout-team-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; margin-bottom: 10px; }
+    .scout-team-name { min-width: 0; font-size: 13px; font-weight: 800; }
+    .scout-members { display: grid; gap: 7px; }
+    .scout-member { display: grid; grid-template-columns: minmax(120px, 1fr) minmax(150px, .75fr) 34px; gap: 6px; align-items: center; }
+    .scout-member input, .scout-member select { min-width: 0; font-size: 11px; }
+    .scout-team-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
+    .scout-output { position: sticky; top: calc(var(--sticky-header-height, 88px) + 12px); overflow: hidden; }
+    .scout-board { min-height: 520px; overflow: hidden; color: #263149; background-color: #f1f0df; background-image: linear-gradient(rgba(67,91,122,.09) 1px, transparent 1px), linear-gradient(90deg, rgba(67,91,122,.09) 1px, transparent 1px); background-size: 24px 24px; border: 1px solid #c9c5ad; border-radius: 2px; box-shadow: 0 10px 24px rgba(21,30,24,.16), inset 0 0 28px rgba(78,70,45,.08); }
+    .scout-board-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 13px 15px; color: #f7f5e8; background: #26354a; border-bottom: 5px solid #9a2f2f; }
+    .scout-board-header strong { display: block; font-family: Georgia, serif; font-size: 18px; }
+    .scout-board-header span { display: block; margin-top: 3px; color: #bcc8d7; font-size: 9px; font-weight: 800; text-transform: uppercase; }
+    .scout-board-stamp { width: 76px; height: 76px; display: grid; place-items: center; align-self: stretch; margin: -13px -15px -13px 0; overflow: visible; background: transparent; }
+    .scout-board-stamp img { width: 76px; height: 76px; object-fit: contain; filter: drop-shadow(0 2px 2px rgba(0,0,0,.18)); }
+    .scout-board-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-bottom: 1px solid #bdb99f; }
+    .scout-board-field { min-height: 48px; padding: 8px 11px; border-right: 1px solid #bdb99f; border-bottom: 1px solid #bdb99f; }
+    .scout-board-field:nth-child(2n) { border-right: 0; }
+    .scout-board-field.full { grid-column: 1 / -1; border-right: 0; }
+    .scout-board-field span { display: block; color: #777253; font-size: 8px; font-weight: 900; text-transform: uppercase; }
+    .scout-board-field strong { display: block; margin-top: 3px; font-family: Georgia, serif; font-size: 12px; font-weight: 700; }
+    .scout-board-teams { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; padding: 10px; }
+    .scout-board-team { min-width: 0; background: rgba(255,255,248,.72); border: 1px solid #aaa58b; box-shadow: 2px 3px 0 rgba(74,68,48,.12); transform: rotate(-.15deg); }
+    .scout-board-team:nth-child(2n) { transform: rotate(.15deg); }
+    .scout-board-team-header { min-height: 31px; display: flex; align-items: center; padding: 6px 8px; color: #f7f5e8; background: #52664a; font-family: Georgia, serif; font-size: 12px; font-weight: 800; }
+    .scout-board-member { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 5px; align-items: center; min-height: 30px; padding: 5px 7px; border-bottom: 1px dashed #bbb79f; font-size: 9px; }
+    .scout-board-member:last-child { border-bottom: 0; }
+    .scout-board-number { width: 16px; height: 16px; display: grid; place-items: center; color: #f7f5e8; background: #26354a; border-radius: 50%; font-size: 8px; font-weight: 900; }
+    .scout-board-name { font-weight: 800; overflow-wrap: anywhere; }
+    .scout-board-role { color: #4c5d43; font-size: 8px; font-weight: 900; text-transform: uppercase; }
+    .scout-board-empty { grid-column: 1 / -1; min-height: 280px; display: grid; place-items: center; color: #777253; border: 2px dashed #c1bda4; font-family: Georgia, serif; font-style: italic; text-align: center; }
+    .scout-output-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 9px; }
     .changelog-content { max-width: 900px; }
     .changelog-entry { padding: 17px 0; border-top: 1px solid var(--line); }
     .changelog-entry h3 { margin-bottom: 10px; font-family: var(--serif); font-size: 20px; font-weight: 500; }
@@ -478,10 +520,12 @@
       .sod-event-card.has-photo { grid-template-columns: minmax(0, 145px) minmax(0, 1fr); gap: 12px; }
       .back-to-top { right: 14px; bottom: 62px; width: 42px; height: 42px; }
       .format-layout { grid-template-columns: 1fr; }
-      .preset-detail, .preset-slots, .roster-grid { grid-template-columns: 1fr; }
+      .preset-detail, .preset-slots, .roster-grid, .scout-layout { grid-template-columns: 1fr; }
+      .scout-output { position: static; }
       .roster-row { grid-template-columns: 1fr; }
       .roster-contact { justify-items: start; }
       .roster-contact button { min-width: 0; text-align: left; }
+      .scout-member { grid-template-columns: 1fr; }
       .weapon-key-grid { grid-template-columns: 1fr; }
       .changelog-contributors ul { grid-template-columns: 1fr; }
       .output-panel { position: static; }
@@ -559,6 +603,7 @@
         <button class="nav-tab" id="formats-tab" type="button" role="tab" aria-selected="false" aria-controls="formats-view" data-view-target="formats">📝 Paperwork Generators</button>
         <button class="nav-tab" id="presets-tab" type="button" role="tab" aria-selected="false" aria-controls="presets-view" data-view-target="presets">👕 Preset Uniforms</button>
         <button class="nav-tab" id="roster-tab" type="button" role="tab" aria-selected="false" aria-controls="roster-view" data-view-target="roster">☎️ SEB Phone Roster</button>
+        <button class="nav-tab" id="scout-tab" type="button" role="tab" aria-selected="false" aria-controls="scout-view" data-view-target="scout">🎯 Scout Tools</button>
         <button class="nav-tab" id="changelog-tab" type="button" role="tab" aria-selected="false" aria-controls="changelog-view" data-view-target="changelog">📜 Changelog</button>
       </nav>
 <!--       <datalist id="callsign-options">
@@ -593,6 +638,7 @@
           <button class="button-link secondary" type="button" data-view-target="formats">📝 Paperwork Generators</button>
           <button class="button-link secondary" type="button" data-view-target="presets">👕 Preset Uniforms</button>
           <button class="button-link secondary" type="button" data-view-target="roster">☎️ SEB Phone Roster</button>
+          <button class="button-link secondary" type="button" data-view-target="scout">🎯 Scout Tools</button>
           <button class="button-link secondary" id="sod-calendar-button" type="button" aria-controls="sod-calendar-view" data-view-target="sod-calendar">📅 SOD Calendar</button>
           <!-- <a class="button-link secondary" href="legacy.html">The Legacy</a> -->
         </div>
@@ -972,6 +1018,57 @@
         </div>
         <div class="roster-grid" id="roster-grid"></div>
         <p class="roster-note">Phone contacts are for authorized department use. Click a phone value to copy it.</p>
+      </section>
+    </div>
+
+    <div class="page-view hidden" id="scout-view" role="tabpanel" aria-labelledby="scout-tab" aria-hidden="true">
+      <section class="section" id="scout-tools" aria-labelledby="scout-title">
+        <div class="section-heading">
+          <div><span class="section-kicker">Operation workspace</span><h2 id="scout-title">Scout Tools</h2></div>
+          <p>Build and maintain the current tactical plan on this browser.</p>
+        </div>
+        <div class="scout-layout">
+          <div class="scout-plan">
+            <section class="scout-panel">
+              <h3>Operation Details</h3>
+              <div class="scout-fields">
+                <div class="form-field full"><label for="scout-operation-name">Operation Name</label><input id="scout-operation-name" placeholder="Operation name"></div>
+                <div class="form-field"><label for="scout-date-time">Date &amp; Time</label><input id="scout-date-time" placeholder="DD/MMM/YYYY - HH:MM"></div>
+                <div class="form-field"><label for="scout-location">Location</label><input id="scout-location" placeholder="Address or location"></div>
+                <div class="form-field full"><label for="scout-objective">Objective</label><textarea id="scout-objective" placeholder="Primary tactical objective"></textarea></div>
+                <div class="form-field full"><label for="scout-tactical-commander">Tactical Commander</label><input id="scout-tactical-commander" placeholder="Name Lastname"></div>
+                <div class="form-field full"><label for="scout-designated">Designated Scout</label><input id="scout-designated" placeholder="Name Lastname"></div>
+                <div class="form-field full"><label for="scout-notes">General Notes</label><textarea id="scout-notes" placeholder="Entry concerns, contingencies, references, and reminders"></textarea></div>
+              </div>
+            </section>
+            <section class="scout-panel">
+              <h3>Team Groups</h3>
+              <div class="scout-team-toolbar">
+                <input id="scout-team-name" placeholder="Custom team name">
+                <button class="button secondary small" id="scout-add-team" type="button">＋ Add Team</button>
+              </div>
+              <div class="scout-team-toolbar" aria-label="Add predefined team groups">
+                <button class="scout-preset" type="button" data-scout-preset="ARV 1">＋ ARV 1</button>
+                <button class="scout-preset" type="button" data-scout-preset="ARV 2">＋ ARV 2</button>
+                <button class="scout-preset" type="button" data-scout-preset="Team 1">＋ Team 1</button>
+                <button class="scout-preset" type="button" data-scout-preset="Team 2">＋ Team 2</button>
+                <button class="scout-preset" type="button" data-scout-preset="LRT 1">＋ LRT 1</button>
+                <button class="scout-preset" type="button" data-scout-preset="LRT 2">＋ LRT 2</button>
+              </div>
+              <div class="scout-teams" id="scout-teams"></div>
+            </section>
+          </div>
+          <aside class="scout-panel scout-output">
+            <h3>Tactical View</h3>
+            <div class="scout-board" id="scout-board" aria-live="polite"></div>
+            <div class="scout-output-actions">
+              <button class="button small" id="scout-copy" type="button">⧉ Copy Plain Text</button>
+              <button class="button small" id="send-scout-incident" type="button">Send to Incident Log</button>
+              <button class="button secondary small" id="scout-reset" type="button">Wipe Active Plan</button>
+            </div>
+            <p class="form-hint">This plan saves only in this browser. It is not posted or shared automatically.</p>
+          </aside>
+        </div>
       </section>
     </div>
 
@@ -1829,6 +1926,126 @@ This is not possible with how Sesh is used in the LSSD Discord. Per Biscuit, it 
 
     function persistCustoms() { return saveStored(storageKeys.customs, customs); }
     function persistUniforms() { return saveStored(storageKeys.uniforms, uniforms); }
+
+    const SCOUT_PLAN_KEY = 'seb-scout-plan';
+    const scoutRoles = ['CORE', 'Breacher', 'Cover', 'Pointman', 'LRT', 'Driver', 'Scout', 'Team Member', 'Shooter', 'Spotter', 'CNT'];
+    let scoutPlan = loadStored(SCOUT_PLAN_KEY, {
+      operationName: '', dateTime: '', location: '', objective: '', tacticalCommander: '', designatedScout: '', notes: '', teams: []
+    });
+    if (!scoutPlan || typeof scoutPlan !== 'object') scoutPlan = { operationName: '', dateTime: '', location: '', objective: '', tacticalCommander: '', designatedScout: '', notes: '', teams: [] };
+    if (!Array.isArray(scoutPlan.teams)) scoutPlan.teams = [];
+    if (typeof scoutPlan.tacticalCommander !== 'string') scoutPlan.tacticalCommander = '';
+
+    function makeScoutId(prefix) {
+      return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    }
+
+    function persistScoutPlan() {
+      saveStored(SCOUT_PLAN_KEY, scoutPlan);
+      renderScoutOutput();
+    }
+
+    function scoutPlainText() {
+      const details = [
+        'TACTICAL OPERATION BRIEF',
+        '',
+        `Operation: ${scoutPlan.operationName.trim() || 'Not entered'}`,
+        `Date & Time: ${scoutPlan.dateTime.trim() || 'Not entered'}`,
+        `Location: ${scoutPlan.location.trim() || 'Not entered'}`,
+        `Tactical Commander: ${scoutPlan.tacticalCommander.trim() || 'Not entered'}`,
+        `Designated Scout: ${scoutPlan.designatedScout.trim() || 'Not entered'}`,
+        `Objective: ${scoutPlan.objective.trim() || 'Not entered'}`,
+        '',
+        'TEAM ASSIGNMENTS'
+      ];
+      if (!scoutPlan.teams.length) details.push('No team groups added.');
+      scoutPlan.teams.forEach(team => {
+        details.push('', team.name.trim() || 'Unnamed Team');
+        if (!team.members.length) details.push('- No personnel assigned');
+        team.members.forEach(member => {
+          details.push(`- ${member.role || 'Role not selected'} | ${member.name.trim() || 'Name not entered'}`);
+        });
+      });
+      details.push('', 'GENERAL NOTES', scoutPlan.notes.trim() || 'No notes entered.');
+      return details.join('\n');
+    }
+
+    function renderScoutOutput() {
+      const board = document.getElementById('scout-board');
+      if (!board) return;
+      const detail = (label, value, full = false) => `<div class="scout-board-field${full ? ' full' : ''}"><span>${escapeHtml(label)}</span><strong>${escapeHtml(value.trim() || 'Not entered')}</strong></div>`;
+      const teamMarkup = scoutPlan.teams.length ? scoutPlan.teams.map(team => `
+        <section class="scout-board-team">
+          <div class="scout-board-team-header">${escapeHtml(team.name.trim() || 'Unnamed Team')}</div>
+          ${team.members.map((member, index) => `
+            <div class="scout-board-member">
+              <span class="scout-board-number">${index + 1}</span>
+              <span class="scout-board-name">${escapeHtml(member.name.trim() || 'Open')}</span>
+              <span class="scout-board-role">${escapeHtml(member.role || 'CORE')}</span>
+            </div>`).join('')}
+        </section>`).join('') : '<div class="scout-board-empty">No team groups entered.</div>';
+      board.innerHTML = `
+        <div class="scout-board-header">
+          <div><strong>Tactical Operation Brief</strong><span>${escapeHtml(scoutPlan.operationName.trim() || 'Untitled Operation')}</span></div>
+          <div class="scout-board-stamp"><img src="gfx/seblogo.png" alt="SEB"></div>
+        </div>
+        <div class="scout-board-details">
+          ${detail('Date & Time', scoutPlan.dateTime)}
+          ${detail('Location', scoutPlan.location)}
+          ${detail('Tactical Commander', scoutPlan.tacticalCommander)}
+          ${detail('Designated Scout', scoutPlan.designatedScout)}
+          ${detail('Objective', scoutPlan.objective, true)}
+        </div>
+        <div class="scout-board-teams">${teamMarkup}</div>`;
+    }
+
+    function renderScoutTeams() {
+      const host = document.getElementById('scout-teams');
+      if (!host) return;
+      if (!scoutPlan.teams.length) {
+        host.innerHTML = '<p class="empty-state">No team groups have been added.</p>';
+        renderScoutOutput();
+        return;
+      }
+      host.innerHTML = scoutPlan.teams.map(team => `
+        <section class="scout-team" data-scout-team="${escapeHtml(team.id)}">
+          <div class="scout-team-header">
+            <input class="scout-team-name" value="${escapeHtml(team.name)}" placeholder="Team name" aria-label="Team name" data-scout-team-name>
+            <button class="slot-remove" type="button" data-scout-remove-team="${escapeHtml(team.id)}" aria-label="Remove team" title="Remove team">×</button>
+          </div>
+          <div class="scout-members">
+            ${team.members.map(member => `
+              <div class="scout-member" data-scout-member="${escapeHtml(member.id)}">
+                <input value="${escapeHtml(member.name)}" placeholder="Member name" aria-label="Member name" data-scout-member-name>
+                <select aria-label="Member role" data-scout-member-role>
+                  ${scoutRoles.map(role => `<option${role === member.role ? ' selected' : ''}>${escapeHtml(role)}</option>`).join('')}
+                </select>
+                <button class="slot-remove" type="button" data-scout-remove-member aria-label="Remove member" title="Remove member">×</button>
+              </div>`).join('')}
+          </div>
+          <div class="scout-team-actions">
+            <button class="button secondary small" type="button" data-scout-add-member>＋ Add Personnel</button>
+          </div>
+        </section>`).join('');
+      renderScoutOutput();
+    }
+
+    function renderScoutPlan() {
+      const fieldMap = {
+        'scout-operation-name': 'operationName',
+        'scout-date-time': 'dateTime',
+        'scout-location': 'location',
+        'scout-objective': 'objective',
+        'scout-tactical-commander': 'tacticalCommander',
+        'scout-designated': 'designatedScout',
+        'scout-notes': 'notes'
+      };
+      Object.entries(fieldMap).forEach(([id, key]) => {
+        const field = document.getElementById(id);
+        if (field) field.value = scoutPlan[key] || '';
+      });
+      renderScoutTeams();
+    }
     function moveArrayItem(items, index, offset) {
       const targetIndex = index + offset;
       if (targetIndex < 0 || targetIndex >= items.length) return -1;
@@ -2547,7 +2764,7 @@ This is not possible with how Sesh is used in the LSSD Discord. Per Biscuit, it 
     }
     document.querySelectorAll('[data-view-target]').forEach(button => button.addEventListener('click', () => {
       const selectedView = button.dataset.viewTarget;
-      for (const view of ['resources', 'formats', 'presets', 'roster', 'sod-calendar', 'changelog']) {
+      for (const view of ['resources', 'formats', 'presets', 'roster', 'scout', 'sod-calendar', 'changelog']) {
         const isSelected = view === selectedView;
         document.getElementById(`${view}-view`).classList.toggle('hidden', !isSelected);
         document.getElementById(`${view}-view`).setAttribute('aria-hidden', String(!isSelected));
@@ -2572,6 +2789,148 @@ This is not possible with how Sesh is used in the LSSD Discord. Per Biscuit, it 
       try { await navigator.clipboard.writeText(button.dataset.copyValue); showToast('Work phone copied.'); }
       catch { showToast('Clipboard access is unavailable.'); }
     });
+    const scoutFieldMap = {
+      'scout-operation-name': 'operationName',
+      'scout-date-time': 'dateTime',
+      'scout-location': 'location',
+      'scout-objective': 'objective',
+      'scout-tactical-commander': 'tacticalCommander',
+      'scout-designated': 'designatedScout',
+      'scout-notes': 'notes'
+    };
+    Object.entries(scoutFieldMap).forEach(([id, key]) => {
+      document.getElementById(id).addEventListener('input', event => {
+        scoutPlan[key] = event.target.value;
+        persistScoutPlan();
+      });
+    });
+
+    function addScoutTeam(name) {
+      const teamName = name.trim();
+      if (!teamName) { showToast('Enter a team name first.'); return; }
+      const lrtTeam = /^LRT [12]$/.test(teamName);
+      const arvTeam = /^ARV [12]$/.test(teamName);
+      const initialRoles = lrtTeam
+        ? ['Shooter', 'Spotter']
+        : arvTeam
+          ? ['Driver', 'CORE', 'Cover', 'Breacher', 'Pointman', 'Scout']
+          : ['Pointman', 'CORE', 'Cover', 'Breacher', 'Driver', 'Scout'];
+      const presetSlots = initialRoles.map((role, index) => ({ id: makeScoutId(`member-${index + 1}`), name: '', role }));
+      scoutPlan.teams.push({ id: makeScoutId('team'), name: teamName, members: presetSlots });
+      persistScoutPlan();
+      renderScoutTeams();
+    }
+
+    document.getElementById('scout-add-team').addEventListener('click', () => {
+      const input = document.getElementById('scout-team-name');
+      addScoutTeam(input.value);
+      if (input.value.trim()) input.value = '';
+    });
+    document.getElementById('scout-team-name').addEventListener('keydown', event => {
+      if (event.key !== 'Enter') return;
+      event.preventDefault();
+      addScoutTeam(event.target.value);
+      if (event.target.value.trim()) event.target.value = '';
+    });
+    document.querySelectorAll('[data-scout-preset]').forEach(button => {
+      button.addEventListener('click', () => addScoutTeam(button.dataset.scoutPreset));
+    });
+
+    document.getElementById('scout-teams').addEventListener('input', event => {
+      const teamElement = event.target.closest('[data-scout-team]');
+      if (!teamElement) return;
+      const team = scoutPlan.teams.find(item => item.id === teamElement.dataset.scoutTeam);
+      if (!team) return;
+      if (event.target.matches('[data-scout-team-name]')) {
+        team.name = event.target.value;
+      } else if (event.target.matches('[data-scout-member-name]')) {
+        const memberElement = event.target.closest('[data-scout-member]');
+        const member = team.members.find(item => item.id === memberElement.dataset.scoutMember);
+        if (member) member.name = event.target.value;
+      }
+      persistScoutPlan();
+    });
+    document.getElementById('scout-teams').addEventListener('change', event => {
+      if (!event.target.matches('[data-scout-member-role]')) return;
+      const teamElement = event.target.closest('[data-scout-team]');
+      const memberElement = event.target.closest('[data-scout-member]');
+      const team = scoutPlan.teams.find(item => item.id === teamElement.dataset.scoutTeam);
+      const member = team?.members.find(item => item.id === memberElement.dataset.scoutMember);
+      if (member) {
+        member.role = event.target.value;
+        persistScoutPlan();
+      }
+    });
+    document.getElementById('scout-teams').addEventListener('click', event => {
+      const removeTeam = event.target.closest('[data-scout-remove-team]');
+      if (removeTeam) {
+        scoutPlan.teams = scoutPlan.teams.filter(team => team.id !== removeTeam.dataset.scoutRemoveTeam);
+        persistScoutPlan();
+        renderScoutTeams();
+        return;
+      }
+      const teamElement = event.target.closest('[data-scout-team]');
+      if (!teamElement) return;
+      const team = scoutPlan.teams.find(item => item.id === teamElement.dataset.scoutTeam);
+      if (!team) return;
+      if (event.target.matches('[data-scout-add-member]')) {
+        team.members.push({ id: makeScoutId('member'), name: '', role: 'Team Member' });
+        persistScoutPlan();
+        renderScoutTeams();
+        return;
+      }
+      const memberElement = event.target.closest('[data-scout-member]');
+      if (memberElement && event.target.matches('[data-scout-remove-member]')) {
+        team.members = team.members.filter(member => member.id !== memberElement.dataset.scoutMember);
+        persistScoutPlan();
+        renderScoutTeams();
+      }
+    });
+
+    document.getElementById('scout-copy').addEventListener('click', async () => {
+      const text = scoutPlainText();
+      try { await navigator.clipboard.writeText(text); showToast('Tactical brief copied.'); }
+      catch {
+        const fallback = document.createElement('textarea');
+        fallback.value = text;
+        fallback.setAttribute('readonly', '');
+        fallback.style.position = 'fixed';
+        fallback.style.top = '-9999px';
+        document.body.append(fallback);
+        fallback.select();
+        document.execCommand('copy');
+        fallback.remove();
+        showToast('Tactical brief copied.');
+      }
+    });
+    document.getElementById('send-scout-incident').addEventListener('click', () => {
+      document.getElementById('incident-date').value = scoutPlan.dateTime;
+      document.getElementById('incident-location').value = scoutPlan.location;
+      document.getElementById('incident-tc').value = scoutPlan.tacticalCommander;
+      document.getElementById('incident-scout').value = scoutPlan.designatedScout;
+
+      const incidentMembers = document.getElementById('incident-members');
+      incidentMembers.replaceChildren();
+      const members = scoutPlan.teams.flatMap(team => team.members)
+        .filter(member => member.name.trim())
+        .map(member => member.name.trim());
+      if (members.length) members.forEach(member => addMember('incident-members', member, 'Name Lastname', true));
+      else for (let index = 0; index < 3; index++) addMember('incident-members', '', 'Name Lastname', true);
+
+      document.getElementById('formats-tab').click();
+      document.getElementById('incident-tab').click();
+      document.getElementById('formats-view').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast('Scout details sent to Incident Log.');
+    });
+
+    document.getElementById('scout-reset').addEventListener('click', () => {
+      if (!window.confirm('Wipe the active Scout Tools plan?')) return;
+      scoutPlan = { operationName: '', dateTime: '', location: '', objective: '', tacticalCommander: '', designatedScout: '', notes: '', teams: [] };
+      persistScoutPlan();
+      renderScoutPlan();
+      showToast('Active Scout Tools plan wiped.');
+    });
+
     document.getElementById('preset-uniform-buttons').addEventListener('click', event => {
       const button = event.target.closest('[data-preset-index]');
       if (!button) return;
@@ -2734,6 +3093,7 @@ This is not possible with how Sesh is used in the LSSD Discord. Per Biscuit, it 
     renderCatalog();
     renderUniformPresets();
     renderPhoneRoster();
+    renderScoutPlan();
     renderChangelog();
     renderCustoms();
     renderUniforms();
